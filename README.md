@@ -4,9 +4,9 @@
 
 <p align="center">Find and copy your recent screenshots without opening File Explorer.</p>
 
-<p align="center"><a href="https://github.com/sabitberatceylan-cyber/screenshot-board/releases/latest/download/ScreenshotBoard-Setup-en.exe"><strong>Download for Windows (English)</strong></a> · <a href="https://github.com/sabitberatceylan-cyber/screenshot-board/releases/latest/download/ScreenshotBoard-Setup-tr.exe"><strong>Windows için indir (Türkçe)</strong></a></p>
+<p align="center"><a href="https://github.com/Beratcyln/screenshot-board/releases/latest/download/ScreenshotBoard-Setup-en.exe"><strong>Download for Windows (English)</strong></a> · <a href="https://github.com/Beratcyln/screenshot-board/releases/latest/download/ScreenshotBoard-Setup-tr.exe"><strong>Windows için indir (Türkçe)</strong></a></p>
 
-[Türkçe kılavuz](README.tr.md) · [Release notes and checksums](https://github.com/sabitberatceylan-cyber/screenshot-board/releases/latest)
+[Türkçe kılavuz](README.tr.md) · [Release notes and checksums](https://github.com/Beratcyln/screenshot-board/releases/latest)
 
 ## What it does
 

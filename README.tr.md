@@ -4,9 +4,9 @@
 
 <p align="center">Dosya Gezgini'ni açmadan son ekran görüntülerini bul ve kopyala.</p>
 
-<p align="center"><a href="https://github.com/sabitberatceylan-cyber/screenshot-board/releases/latest/download/ScreenshotBoard-Setup-tr.exe"><strong>Windows için indir (Türkçe)</strong></a> · <a href="https://github.com/sabitberatceylan-cyber/screenshot-board/releases/latest/download/ScreenshotBoard-Setup-en.exe"><strong>Download for Windows (English)</strong></a></p>
+<p align="center"><a href="https://github.com/Beratcyln/screenshot-board/releases/latest/download/ScreenshotBoard-Setup-tr.exe"><strong>Windows için indir (Türkçe)</strong></a> · <a href="https://github.com/Beratcyln/screenshot-board/releases/latest/download/ScreenshotBoard-Setup-en.exe"><strong>Download for Windows (English)</strong></a></p>
 
-[English guide](README.md) · [Sürüm notları ve doğrulama dosyası](https://github.com/sabitberatceylan-cyber/screenshot-board/releases/latest)
+[English guide](README.md) · [Sürüm notları ve doğrulama dosyası](https://github.com/Beratcyln/screenshot-board/releases/latest)
 
 ## Ne işe yarar?
 
