@@ -1,0 +1,17 @@
+/build/
+/dist/
+/bin/
+/obj/
+*.exe
+*.pdb
+*.msi
+*.zip
+*.user
+*.suo
+.env
+.env.*
+*.pfx
+*.snk
+*.key
+*.pem
+settings.json
