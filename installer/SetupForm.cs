@@ -34,11 +34,19 @@ namespace ScreenshotBoard.Installer
             MaximizeBox = false;
             MinimizeBox = true;
             StartPosition = FormStartPosition.CenterScreen;
-            ClientSize = new Size(490, uninstallMode ? 245 : 300);
-            BackColor = Color.FromArgb(248, 249, 251);
             Font = new Font("Segoe UI", 9.5F, FontStyle.Regular);
+            AutoScaleDimensions = new SizeF(96F, 96F);
+            AutoScaleMode = AutoScaleMode.Dpi;
+            BackColor = Color.FromArgb(248, 249, 251);
 
-            Icon appIcon = LoadEmbeddedIcon();
+            const int clientWidth = 460;
+            const int margin = 20;
+            const int contentWidth = clientWidth - 2 * margin;
+            const int closeButtonWidth = 82;
+            const int actionButtonWidth = 104;
+            const int closeButtonLeft = clientWidth - margin - closeButtonWidth;
+
+            Icon appIcon = Icon.ExtractAssociatedIcon(Assembly.GetExecutingAssembly().Location);
             if (appIcon != null)
             {
                 Icon = appIcon;
@@ -47,17 +55,18 @@ namespace ScreenshotBoard.Installer
             var headerPanel = new Panel
             {
                 Location = new Point(0, 0),
-                Size = new Size(490, 74),
+                Size = new Size(clientWidth, 66),
                 BackColor = Color.White
             };
 
             var iconBox = new PictureBox
             {
-                Location = new Point(20, 17),
+                Location = new Point(margin, 13),
                 Size = new Size(40, 40),
-                SizeMode = PictureBoxSizeMode.StretchImage,
-                Image = appIcon != null ? appIcon.ToBitmap() : SystemIcons.Application.ToBitmap()
+                SizeMode = PictureBoxSizeMode.Zoom,
+                Image = LoadLogo()
             };
+            Disposed += delegate { iconBox.Image.Dispose(); };
             headerPanel.Controls.Add(iconBox);
 
             var titleLabel = new Label
@@ -65,7 +74,7 @@ namespace ScreenshotBoard.Installer
                 Text = Strings.ProductName,
                 Font = new Font("Segoe UI Semibold", 13F, FontStyle.Bold),
                 ForeColor = Color.FromArgb(24, 24, 27),
-                Location = new Point(72, 14),
+                Location = new Point(72, 11),
                 AutoSize = true
             };
             headerPanel.Controls.Add(titleLabel);
@@ -75,15 +84,15 @@ namespace ScreenshotBoard.Installer
                 Text = "v" + InstallEngine.GetEmbeddedVersion(),
                 Font = new Font("Segoe UI", 8.5F, FontStyle.Regular),
                 ForeColor = Color.FromArgb(113, 113, 122),
-                Location = new Point(74, 41),
+                Location = new Point(74, 37),
                 AutoSize = true
             };
             headerPanel.Controls.Add(versionLabel);
 
             var divider = new Panel
             {
-                Location = new Point(0, 74),
-                Size = new Size(490, 1),
+                Location = new Point(0, 66),
+                Size = new Size(clientWidth, 1),
                 BackColor = Color.FromArgb(228, 228, 231)
             };
 
@@ -91,8 +100,8 @@ namespace ScreenshotBoard.Installer
             {
                 Text = uninstallMode ? Strings.UninstallSubtitle : Strings.SetupSubtitle,
                 ForeColor = Color.FromArgb(63, 63, 70),
-                Location = new Point(22, 88),
-                Size = new Size(446, 38)
+                Location = new Point(margin, 77),
+                Size = new Size(contentWidth, 36)
             };
 
             var pathHeaderLabel = new Label
@@ -100,7 +109,7 @@ namespace ScreenshotBoard.Installer
                 Text = Strings.InstallFolderLabel,
                 Font = new Font("Segoe UI Semibold", 8.5F, FontStyle.Bold),
                 ForeColor = Color.FromArgb(82, 82, 91),
-                Location = new Point(22, 132),
+                Location = new Point(margin, 116),
                 AutoSize = true
             };
 
@@ -111,11 +120,11 @@ namespace ScreenshotBoard.Installer
                 BorderStyle = BorderStyle.FixedSingle,
                 BackColor = Color.White,
                 ForeColor = Color.FromArgb(39, 39, 42),
-                Location = new Point(22, 152),
-                Size = new Size(446, 24)
+                Location = new Point(margin, 135),
+                Size = new Size(contentWidth, 24)
             };
 
-            int yOffset = 186;
+            int yOffset = 166;
 
             if (!uninstallMode)
             {
@@ -123,21 +132,21 @@ namespace ScreenshotBoard.Installer
                 {
                     Text = Strings.CheckStartup,
                     Checked = true,
-                    Location = new Point(22, yOffset),
-                    Size = new Size(446, 22)
+                    Location = new Point(margin, yOffset),
+                    Size = new Size(contentWidth, 22)
                 };
                 Controls.Add(_chkStartup);
-                yOffset += 26;
+                yOffset += 24;
 
                 _chkLaunchAfter = new CheckBox
                 {
                     Text = Strings.CheckLaunchAfter,
                     Checked = true,
-                    Location = new Point(22, yOffset),
-                    Size = new Size(446, 22)
+                    Location = new Point(margin, yOffset),
+                    Size = new Size(contentWidth, 22)
                 };
                 Controls.Add(_chkLaunchAfter);
-                yOffset += 30;
+                yOffset += 26;
             }
             else
             {
@@ -146,8 +155,8 @@ namespace ScreenshotBoard.Installer
 
             _progressBar = new ProgressBar
             {
-                Location = new Point(22, yOffset),
-                Size = new Size(446, 12),
+                Location = new Point(margin, yOffset),
+                Size = new Size(contentWidth, 10),
                 Minimum = 0,
                 Maximum = 100,
                 Value = 0
@@ -162,8 +171,8 @@ namespace ScreenshotBoard.Installer
             {
                 Text = initialStatus,
                 ForeColor = Color.FromArgb(82, 82, 91),
-                Location = new Point(22, yOffset + 18),
-                Size = new Size(300, 22),
+                Location = new Point(margin, yOffset + 15),
+                Size = new Size(contentWidth, 22),
                 AutoEllipsis = true
             };
 
@@ -172,8 +181,8 @@ namespace ScreenshotBoard.Installer
                 Text = uninstallMode
                     ? Strings.UninstallButton
                     : (alreadyInstalled ? Strings.ReinstallButton : Strings.InstallButton),
-                Location = new Point(276, yOffset + 14),
-                Size = new Size(102, 30),
+                Location = new Point(closeButtonLeft - 10 - actionButtonWidth, yOffset + 41),
+                Size = new Size(actionButtonWidth, 30),
                 BackColor = Color.FromArgb(37, 99, 235),
                 ForeColor = Color.White,
                 FlatStyle = FlatStyle.Flat,
@@ -185,8 +194,8 @@ namespace ScreenshotBoard.Installer
             _closeButton = new Button
             {
                 Text = Strings.CancelButton,
-                Location = new Point(386, yOffset + 14),
-                Size = new Size(82, 30),
+                Location = new Point(closeButtonLeft, yOffset + 41),
+                Size = new Size(closeButtonWidth, 30),
                 BackColor = Color.White,
                 ForeColor = Color.FromArgb(39, 39, 42),
                 FlatStyle = FlatStyle.Flat,
@@ -204,6 +213,7 @@ namespace ScreenshotBoard.Installer
             Controls.Add(_statusLabel);
             Controls.Add(_actionButton);
             Controls.Add(_closeButton);
+            ClientSize = new Size(clientWidth, yOffset + 86);
 
             AcceptButton = _actionButton;
             CancelButton = _closeButton;
@@ -292,6 +302,7 @@ namespace ScreenshotBoard.Installer
                             {
                                 var psi = new ProcessStartInfo(_paths.InstalledExePath)
                                 {
+                                    Arguments = "--tray",
                                     WorkingDirectory = _paths.InstallDir,
                                     UseShellExecute = true
                                 };
@@ -301,6 +312,9 @@ namespace ScreenshotBoard.Installer
                             {
                             }
                         }
+
+                        if (!_uninstallMode)
+                            CloseAfterInstall();
                     }
                     else
                     {
@@ -348,16 +362,29 @@ namespace ScreenshotBoard.Installer
             return retry;
         }
 
-        private static Icon LoadEmbeddedIcon()
+        private void CloseAfterInstall()
+        {
+            var timer = new System.Windows.Forms.Timer { Interval = 650 };
+            FormClosed += delegate { timer.Dispose(); };
+            timer.Tick += delegate
+            {
+                timer.Stop();
+                Close();
+            };
+            timer.Start();
+        }
+
+        private static Image LoadLogo()
         {
             try
             {
                 Assembly asm = Assembly.GetExecutingAssembly();
-                using (Stream s = asm.GetManifestResourceStream(Strings.IconResourceName))
+                using (Stream s = asm.GetManifestResourceStream("ScreenshotBoard.Logo"))
                 {
                     if (s != null)
                     {
-                        return new Icon(s);
+                        using (Image loaded = Image.FromStream(s))
+                            return new Bitmap(loaded);
                     }
                 }
             }
@@ -365,14 +392,7 @@ namespace ScreenshotBoard.Installer
             {
             }
 
-            try
-            {
-                return Icon.ExtractAssociatedIcon(Assembly.GetExecutingAssembly().Location);
-            }
-            catch
-            {
-                return null;
-            }
+            return SystemIcons.Application.ToBitmap();
         }
     }
 }

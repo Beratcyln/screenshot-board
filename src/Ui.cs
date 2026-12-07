@@ -8,8 +8,8 @@ using System.Reflection;
 [assembly: AssemblyProduct("Screenshot Board")]
 #endif
 [assembly: AssemblyDescription("A local Windows screenshot board")]
-[assembly: AssemblyVersion("1.0.0.0")]
-[assembly: AssemblyFileVersion("1.0.0.0")]
+[assembly: AssemblyVersion("1.0.1.0")]
+[assembly: AssemblyFileVersion("1.0.1.0")]
 
 namespace ScreenshotBoard
 {

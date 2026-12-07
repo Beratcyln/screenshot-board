@@ -134,8 +134,14 @@ using System.Reflection;
     $cscArgs.Add("/win32manifest:$manifestPath")
     if (Test-Path -LiteralPath $IconPath) {
         $cscArgs.Add("/win32icon:$IconPath")
-        $cscArgs.Add("/resource:$IconPath,ScreenshotBoard.Icon")
     }
+    $logoPath = Join-Path $Root "assets\logo.png"
+    if (-not (Test-Path -LiteralPath $logoPath)) {
+        throw "Installer logo not found: $logoPath"
+    }
+    $cscArgs.Add("/resource:$logoPath,ScreenshotBoard.Logo")
+    $licensePath = Join-Path $Root "LICENSE"
+    $cscArgs.Add("/resource:$licensePath,ScreenshotBoard.License")
     $cscArgs.Add("/resource:$PayloadExe,ScreenshotBoard.Payload")
     $cscArgs.Add("/reference:System.dll")
     $cscArgs.Add("/reference:System.Core.dll")

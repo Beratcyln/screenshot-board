@@ -25,6 +25,10 @@ function Assert-Installed([string]$Language, [string]$ProductName) {
     if (-not (Test-Path -LiteralPath (Join-Path $startMenu "$ProductName.lnk"))) {
         throw "$ProductName Start menu shortcut was not created."
     }
+    $installedLicense = Join-Path $installDir 'ScreenshotBoard-LICENSE.txt'
+    if ((Get-FileHash -LiteralPath $installedLicense).Hash -ne (Get-FileHash -LiteralPath (Join-Path $repo 'LICENSE')).Hash) {
+        throw 'The installed license does not match the repository license.'
+    }
 }
 
 Run-Setup $english
@@ -55,7 +59,7 @@ Set-Content -LiteralPath $unrelated -Value 'Unrelated file in the install direct
 Set-Content -LiteralPath $userFile -Value 'User file outside the install directory'
 $uninstaller = Join-Path $installDir 'Uninstall.exe'
 Run-Setup $uninstaller
-foreach ($path in $installed, $uninstaller, (Join-Path $startMenu 'Fotoğraf Panosu.lnk')) {
+foreach ($path in $installed, $uninstaller, (Join-Path $startMenu 'Fotoğraf Panosu.lnk'), (Join-Path $installDir 'ScreenshotBoard-LICENSE.txt')) {
     if (Test-Path -LiteralPath $path) { throw "Uninstall left $path on the installed path." }
 }
 foreach ($path in $unrelated, $userFile) {

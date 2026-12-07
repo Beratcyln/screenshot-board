@@ -157,6 +157,7 @@ namespace ScreenshotBoard.Installer
 
                 ExtractPayloadAtomic(paths.InstalledExePath);
                 CopyUninstallerAtomic(paths.UninstallerExePath);
+                CopyEmbeddedFile(Path.Combine(paths.InstallDir, "ScreenshotBoard-LICENSE.txt"), "ScreenshotBoard.License");
 
                 Report(reportProgress, 65, Strings.StatusShortcuts);
                 DeleteFileIfExists(paths.OtherShortcutPath);
@@ -216,6 +217,7 @@ namespace ScreenshotBoard.Installer
                 DeleteFileIfExists(paths.ShortcutPath);
                 DeleteFileIfExists(paths.OtherShortcutPath);
                 DeleteFileIfExists(paths.InstalledExePath);
+                DeleteFileIfExists(Path.Combine(paths.InstallDir, "ScreenshotBoard-LICENSE.txt"));
                 CleanupTempFiles(paths);
 
                 string selfPath = GetCurrentExecutablePath();
@@ -250,6 +252,11 @@ namespace ScreenshotBoard.Installer
 
         private static void ExtractPayloadAtomic(string targetPath)
         {
+            CopyEmbeddedFile(targetPath, Strings.PayloadResourceName);
+        }
+
+        private static void CopyEmbeddedFile(string targetPath, string resourceName)
+        {
             string tmpPath = targetPath + ".tmp";
             string bakPath = targetPath + ".bak";
 
@@ -257,7 +264,7 @@ namespace ScreenshotBoard.Installer
             DeleteFileIfExists(bakPath);
 
             Assembly asm = Assembly.GetExecutingAssembly();
-            using (Stream src = asm.GetManifestResourceStream(Strings.PayloadResourceName))
+            using (Stream src = asm.GetManifestResourceStream(resourceName))
             {
                 if (src == null)
                 {
@@ -458,10 +465,10 @@ namespace ScreenshotBoard.Installer
 
         private static void CleanupTempFiles(InstallPaths paths)
         {
-            foreach (string executable in new[] { paths.InstalledExePath, paths.UninstallerExePath })
+            foreach (string file in new[] { paths.InstalledExePath, paths.UninstallerExePath, Path.Combine(paths.InstallDir, "ScreenshotBoard-LICENSE.txt") })
             {
-                DeleteFileIfExists(executable + ".tmp");
-                DeleteFileIfExists(executable + ".bak");
+                DeleteFileIfExists(file + ".tmp");
+                DeleteFileIfExists(file + ".bak");
             }
         }
 

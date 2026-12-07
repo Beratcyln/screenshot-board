@@ -13,6 +13,7 @@ $src = Join-Path $repo 'src'
 $sourceFiles = @(Get-ChildItem -LiteralPath $src -Filter '*.cs' -File | Sort-Object Name |
     Select-Object -ExpandProperty FullName)
 $icon = Join-Path $src 'ScreenshotBoard.ico'
+$license = Join-Path $repo 'LICENSE'
 $references = @(
     '/r:System.dll'
     '/r:System.Core.dll'
@@ -28,7 +29,7 @@ foreach ($language in 'en', 'tr') {
     New-Item -ItemType Directory -Path $output -Force | Out-Null
     $target = Join-Path $output 'ScreenshotBoard.exe'
     $flags = @('/nologo', '/target:winexe', '/optimize+', '/codepage:65001', '/utf8output',
-        "/win32icon:$icon", "/out:$target")
+        "/win32icon:$icon", "/resource:$license,ScreenshotBoard.License", "/out:$target")
     if ($language -eq 'tr') { $flags += '/define:TURKISH' }
     & $compiler @flags @references @sourceFiles
     if ($LASTEXITCODE -ne 0) { throw "Could not build the $language application." }

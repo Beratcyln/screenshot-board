@@ -9,7 +9,6 @@ namespace ScreenshotBoard.Installer
         public const string UninstallerFileName = "Uninstall.exe";
         public const string RunValueName = "ScreenshotBoard";
         public const string PayloadResourceName = "ScreenshotBoard.Payload";
-        public const string IconResourceName = "ScreenshotBoard.Icon";
 
 #if LANG_TR
         public const string LangCode = "tr";
@@ -24,7 +23,7 @@ namespace ScreenshotBoard.Installer
         public const string UninstallSubtitle = "Fotoğraf Panosu yalnızca uygulama dosyaları ve kısayollarından kaldırılır. Fotoğraflarınız ve ayarlarınız korunur.";
         public const string InstallFolderLabel = "Kurulum klasörü:";
         public const string CheckStartup = "Windows açılışında tepside otomatik başlat";
-        public const string CheckLaunchAfter = "Kurulumdan sonra Fotoğraf Panosu'nu başlat";
+        public const string CheckLaunchAfter = "Kurulumdan sonra tepside başlat";
         public const string InstallButton = "Kur";
         public const string ReinstallButton = "Güncelle / Kur";
         public const string UninstallButton = "Kaldır";
@@ -66,7 +65,7 @@ namespace ScreenshotBoard.Installer
         public const string UninstallSubtitle = "Removes Screenshot Board application files and shortcuts only. Your photos and settings remain untouched.";
         public const string InstallFolderLabel = "Install location:";
         public const string CheckStartup = "Start in system tray when Windows starts";
-        public const string CheckLaunchAfter = "Launch Screenshot Board after installation";
+        public const string CheckLaunchAfter = "Start in the notification area after setup";
         public const string InstallButton = "Install";
         public const string ReinstallButton = "Update / Install";
         public const string UninstallButton = "Uninstall";
